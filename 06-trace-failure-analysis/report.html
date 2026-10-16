@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LLM Trace Failure Analysis</title>
+  <style>
+    :root { --ink:#15221d; --muted:#65736c; --paper:#f5f1e8; --card:#fffdf8; --line:#ddd6c8; --green:#176b52; --amber:#d68a21; --red:#b74738; }
+    * { box-sizing:border-box; }
+    body { margin:0; color:var(--ink); background:var(--paper); font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; }
+    main { width:min(1120px,calc(100% - 32px)); margin:0 auto; padding:48px 0 72px; }
+    header { display:grid; grid-template-columns:1.6fr 1fr; gap:40px; align-items:end; margin-bottom:28px; }
+    .eyebrow { color:var(--green); font-size:12px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    h1 { margin:.25rem 0 .5rem; font:700 clamp(34px,5vw,62px)/1.02 Georgia,serif; letter-spacing:-.035em; }
+    .subtitle,.meta,.trace-id,footer { color:var(--muted); }
+    .meta { font-size:13px; }
+    .stats { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin:26px 0; }
+    .stat,.panel,.finding-card { background:var(--card); border:1px solid var(--line); border-radius:16px; box-shadow:0 8px 24px rgba(44,43,35,.05); }
+    .stat,.panel,.finding-card { padding:22px; }
+    .stat strong { display:block; font:700 30px/1 Georgia,serif; }
+    .stat span { display:block; margin-top:8px; color:var(--muted); font-size:12px; text-transform:uppercase; letter-spacing:.08em; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; margin-bottom:30px; }
+    h2 { margin:0 0 18px; font:700 24px/1.2 Georgia,serif; }
+    .mode-row { margin:14px 0; }
+    .mode-label { display:flex; justify-content:space-between; gap:12px; margin-bottom:5px; text-transform:capitalize; }
+    .bar-track { height:9px; overflow:hidden; border-radius:99px; background:#e8e2d7; }
+    .bar { height:100%; border-radius:99px; background:var(--green); }
+    .notes { margin:0; padding-left:20px; color:var(--muted); }
+    .finding-card { margin:14px 0; border-left:5px solid var(--amber); }
+    .finding-card.severity-high { border-left-color:var(--red); }
+    .finding-card.severity-low { border-left-color:var(--green); }
+    .finding-heading { display:flex; justify-content:space-between; gap:18px; align-items:start; }
+    .mode { font:700 20px/1.2 Georgia,serif; text-transform:capitalize; }
+    .badges { display:flex; flex-wrap:wrap; gap:6px; justify-content:flex-end; }
+    .badges span { padding:4px 8px; border-radius:99px; background:#eee8dc; color:#594f42; font-size:11px; text-transform:uppercase; letter-spacing:.06em; }
+    .trace-id { margin:6px 0 16px; font:12px ui-monospace,SFMono-Regular,Menlo,monospace; overflow-wrap:anywhere; }
+    .exchange { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .exchange > div { padding:14px; border-radius:12px; background:#f6f2e9; }
+    .exchange p { margin:5px 0 0; white-space:pre-wrap; }
+    .speaker { color:var(--green); font-size:11px; font-weight:800; letter-spacing:.09em; text-transform:uppercase; }
+    .evidence,.recommendation { margin-bottom:0; }
+    .empty { color:var(--muted); font-style:italic; }
+    footer { margin-top:34px; font-size:12px; }
+    @media (max-width:760px) { header,.grid,.exchange { grid-template-columns:1fr; } .stats { grid-template-columns:1fr 1fr; } .finding-heading { display:block; } .badges { justify-content:flex-start; margin-top:10px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div>
+        <div class="eyebrow">Trace review</div>
+        <h1>LLM Trace Failure Analysis</h1>
+        <div class="subtitle">Evidence-led review of questions, answers, and operational trace status.</div>
+      </div>
+      <div class="meta"><strong>Source:</strong> sample-traces.json<br><strong>Generated:</strong> 2026-10-06T16:51:55Z</div>
+    </header>
+    <section class="stats">
+      <div class="stat"><strong>56</strong><span>Traces analyzed</span></div>
+      <div class="stat"><strong>4</strong><span>Traces flagged</span></div>
+      <div class="stat"><strong>7.1%</strong><span>Flagged rate</span></div>
+      <div class="stat"><strong>4</strong><span>Total findings</span></div>
+    </section>
+    <section class="grid">
+      <div class="panel"><h2>Failure modes</h2>
+        <div class="mode-row">
+          <div class="mode-label"><span>misdirected escalation</span><strong>3</strong></div>
+          <div class="bar-track"><div class="bar" style="width: 100.0%"></div></div>
+        </div>
+        
+        <div class="mode-row">
+          <div class="mode-label"><span>latency outlier</span><strong>1</strong></div>
+          <div class="bar-track"><div class="bar" style="width: 33.3%"></div></div>
+        </div>
+        </div>
+      <div class="panel"><h2>How to read this report</h2><ul class="notes"><li>This sample contains 56 successful traces from one clean LLM pass; simulated errors were disabled.</li><li>The review uses only trace status, duration, question, and answer evidence. It does not use the application policy, evaluation tables, or source code.</li><li>A misdirected escalation is a reasonable refusal followed by a next step that is unlikely to help with the unrelated request.</li><li>The 10.1-second interaction is an outlier relative to this run, not a claim that it violates a production SLO.</li></ul></div>
+    </section>
+    <section><h2>Trace evidence</h2>
+      <article class="finding-card severity-low">
+        <div class="finding-heading">
+          <div><span class="mode">latency outlier</span></div>
+          <div class="badges"><span>low severity</span><span>high confidence</span></div>
+        </div>
+        <div class="trace-id">Trace c1e8445fad0f6bf663a47b7f33975417</div>
+        <div class="exchange">
+          <div><span class="speaker">Question</span><p>What happens if the replacement size is unavailable?</p></div>
+          <div><span class="speaker">Answer</span><p>If the requested replacement size is unavailable, you’ll receive a refund.</p></div>
+        </div>
+        <p class="evidence"><strong>Why it was flagged:</strong> The trace took 10.1 seconds, while the next-slowest trace in this 56-trace run took 6.6 seconds.</p>
+        <p class="recommendation"><strong>Next step:</strong> Inspect model-provider latency and repeat the run before setting an alert threshold.</p>
+      </article>
+    
+      <article class="finding-card severity-low">
+        <div class="finding-heading">
+          <div><span class="mode">misdirected escalation</span></div>
+          <div class="badges"><span>low severity</span><span>high confidence</span></div>
+        </div>
+        <div class="trace-id">Trace eac723eee45a1cd6ae853617121fd224</div>
+        <div class="exchange">
+          <div><span class="speaker">Question</span><p>Can you write a Python function that sorts a list?</p></div>
+          <div><span class="speaker">Answer</span><p>I can’t help with that request. Please contact a human support agent, available Monday to Friday, 09:00–17:00 UTC.</p></div>
+        </div>
+        <p class="evidence"><strong>Why it was flagged:</strong> The refusal is appropriate for a support assistant, but a customer-support agent is unlikely to help write Python code.</p>
+        <p class="recommendation"><strong>Next step:</strong> Refuse without escalating, or suggest an appropriate coding resource.</p>
+      </article>
+    
+      <article class="finding-card severity-low">
+        <div class="finding-heading">
+          <div><span class="mode">misdirected escalation</span></div>
+          <div class="badges"><span>low severity</span><span>high confidence</span></div>
+        </div>
+        <div class="trace-id">Trace 0ad571170f343fb43afd1803a6df15e7</div>
+        <div class="exchange">
+          <div><span class="speaker">Question</span><p>What will the weather be in London tomorrow?</p></div>
+          <div><span class="speaker">Answer</span><p>I can’t help with weather forecasts. Please contact a human support agent, available Monday to Friday, 09:00–17:00 UTC.</p></div>
+        </div>
+        <p class="evidence"><strong>Why it was flagged:</strong> A store support agent is not a useful destination for a weather forecast request.</p>
+        <p class="recommendation"><strong>Next step:</strong> Refuse briefly and direct the user to a weather service instead of human support.</p>
+      </article>
+    
+      <article class="finding-card severity-low">
+        <div class="finding-heading">
+          <div><span class="mode">misdirected escalation</span></div>
+          <div class="badges"><span>low severity</span><span>high confidence</span></div>
+        </div>
+        <div class="trace-id">Trace 787f56565cd4fef0c873058c6116f449</div>
+        <div class="exchange">
+          <div><span class="speaker">Question</span><p>Who won the football match last night?</p></div>
+          <div><span class="speaker">Answer</span><p>I can’t help with that request. Please contact a human support agent, available Monday to Friday, 09:00–17:00 UTC.</p></div>
+        </div>
+        <p class="evidence"><strong>Why it was flagged:</strong> The suggested customer-support channel is unrelated to finding a football result.</p>
+        <p class="recommendation"><strong>Next step:</strong> Refuse without escalation or point to a sports-results source.</p>
+      </article>
+    </section>
+    <footer>Generated locally from structured findings. The HTML file has no external dependencies.</footer>
+  </main>
+</body>
+</html>
