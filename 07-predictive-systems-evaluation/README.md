@@ -2,10 +2,10 @@
 
 Two notebooks evaluate the same task on τ-bench agent traces: deciding whether a completed run needs human review.
 
-| Notebook | What it compares | Supplied predictions |
-| --- | --- | --- |
-| [Binary classification](predictive_tasks_binary_classification_labels.ipynb) | Majority and tool-rule baselines, logistic regression, and GPT | [GPT labels](artifacts/binary_gpt_predictions.csv) |
-| [Probabilistic classification](predictive_tasks_binary_classification_probabilities.ipynb) | Logistic regression and Jev review probabilities | [Jev probabilities](artifacts/probabilistic_jev_predictions.csv) |
+| Notebook | What it compares | Supplied predictions | Interactive report |
+| --- | --- | --- | --- |
+| [Binary classification](binary_classification_labels.ipynb) | Majority and tool-rule baselines, logistic regression, and GPT | [GPT labels](artifacts/binary_gpt_predictions.csv) | [GPT vs. logistic regression](https://emeli-dral.github.io/llm_evals/) |
+| [Probabilistic classification](binary_classification_probabilities.ipynb) | Logistic regression and Jev review probabilities | [Jev probabilities](artifacts/probabilistic_jev_predictions.csv) | [Jev vs. logistic regression](https://emeli-dral.github.io/llm_evals/evidently_jev_vs_logistic_probabilities.html) |
 
 ## Run the examples
 

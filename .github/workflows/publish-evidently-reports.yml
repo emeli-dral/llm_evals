@@ -1,0 +1,48 @@
+name: Publish Evidently reports
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .github/workflows/publish-evidently-reports.yml
+      - 07-predictive-systems-evaluation/artifacts/evidently_gpt_vs_logistic_labels.html
+      - 07-predictive-systems-evaluation/artifacts/evidently_jev_vs_logistic_probabilities.html
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: github-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Collect the two reports
+        shell: bash
+        run: |
+          reports=07-predictive-systems-evaluation/artifacts
+          mkdir -p _site
+          cp "$reports/evidently_gpt_vs_logistic_labels.html" _site/index.html
+          cp "$reports/evidently_jev_vs_logistic_probabilities.html" _site/
+      - name: Upload reports
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
