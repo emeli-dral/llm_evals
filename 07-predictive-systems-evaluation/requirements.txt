@@ -1,0 +1,9 @@
+pandas>=2.2,<3
+numpy>=1.26,<3
+scikit-learn>=1.5,<2
+matplotlib>=3.8,<4
+evidently>=0.7.23,<0.8
+typesafe-sdk>=0.7
+openai>=2.0
+pydantic>=2.0
+jupyter>=1.0
