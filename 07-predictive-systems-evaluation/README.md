@@ -4,7 +4,7 @@ Two notebooks evaluate the same task on τ-bench agent traces: deciding whether 
 
 | Notebook | What it compares | Supplied predictions | Interactive report |
 | --- | --- | --- | --- |
-| [Binary classification](binary_classification_labels.ipynb) | Majority and tool-rule baselines, logistic regression, and GPT | [GPT labels](artifacts/binary_gpt_predictions.csv) | [GPT vs. logistic regression](https://emeli-dral.github.io/llm_evals/) |
+| [Binary classification](binary_classification_labels.ipynb) | Majority and tool-rule baselines, logistic regression, and GPT | [GPT labels](artifacts/binary_gpt_predictions.csv) | [GPT vs. logistic regression](https://emeli-dral.github.io/llm_evals/evidently_gpt_vs_logistic_labels.html) |
 | [Probabilistic classification](binary_classification_probabilities.ipynb) | Logistic regression and Jev review probabilities | [Jev probabilities](artifacts/probabilistic_jev_predictions.csv) | [Jev vs. logistic regression](https://emeli-dral.github.io/llm_evals/evidently_jev_vs_logistic_probabilities.html) |
 
 ## Run the examples
