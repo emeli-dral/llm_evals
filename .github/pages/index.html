@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Notebooks and interactive reports for evaluating LLM applications and predictive systems.">
+  <title>LLM Evals — Examples and Reports</title>
+  <style>
+    body {
+      margin: 0;
+      background: #f5f8fa;
+      color: #182432;
+      font: 1rem / 1.6 system-ui, sans-serif;
+    }
+    main {
+      max-width: 58rem;
+      margin: 0 auto;
+      padding: clamp(2rem, 6vw, 5rem) 1.5rem;
+    }
+    header { padding-bottom: 2rem; }
+    h1 {
+      margin: 0;
+      font-size: clamp(2.5rem, 7vw, 4rem);
+      line-height: 1.1;
+      letter-spacing: -0.04em;
+    }
+    h2 { margin: 0 0 0.75rem; font-size: 1.3rem; }
+    header p { max-width: 43rem; margin: 0.9rem 0; }
+    a { color: #12604a; text-underline-offset: 0.15em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+    .overview {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 2rem;
+      border-top: 1px solid #c9d5dd;
+      padding-top: 1.5rem;
+    }
+    ol, ul { margin: 0; padding-left: 1.4rem; }
+    li + li { margin-top: 0.45rem; }
+    @media (max-width: 42rem) {
+      .overview { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>LLM Evals</h1>
+      <p>Runnable notebooks and examples for evaluating LLM applications and predictive systems, from designing test datasets to analyzing agent traces.</p>
+      <a href="https://github.com/emeli-dral/llm_evals">View the repository on GitHub</a>
+    </header>
+    <div class="overview">
+      <nav aria-labelledby="chapters">
+        <h2 id="chapters">Contents</h2>
+        <ol>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/01-introduction">Introduction</a></li>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/02-automated-llm-evaluation">Automated LLM evaluation</a></li>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/03-llm-as-a-judge">LLM as a judge</a></li>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/04-test-dataset-design">Test dataset design</a></li>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/05-reproducible-experiments">Reproducible experiments</a></li>
+          <li>
+            <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-observability-and-monitoring">Observability and monitoring</a>
+            and <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-trace-failure-analysis">trace failure analysis</a>
+          </li>
+          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/07-predictive-systems-evaluation">Evaluating predictive systems</a></li>
+        </ol>
+      </nav>
+      <section aria-labelledby="reports">
+        <h2 id="reports">Interactive reports</h2>
+        <p>Two views of the same task: deciding whether a completed agent run needs human review.</p>
+        <ul>
+          <li><a href="evidently_gpt_vs_logistic_labels.html">Binary classification: GPT vs. logistic regression</a></li>
+          <li><a href="evidently_jev_vs_logistic_probabilities.html">Probabilistic classification: Jev vs. logistic regression</a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
