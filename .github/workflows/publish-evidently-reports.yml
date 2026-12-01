@@ -8,6 +8,8 @@ on:
       - .github/workflows/publish-evidently-reports.yml
       - 07-predictive-systems-evaluation/artifacts/evidently_gpt_vs_logistic_labels.html
       - 07-predictive-systems-evaluation/artifacts/evidently_jev_vs_logistic_probabilities.html
+      - 07-predictive-systems-evaluation/artifacts/evidently_balanced_vs_logistic_multiclass.html
+      - 07-predictive-systems-evaluation/artifacts/evidently_jev_vs_logistic_multiclass.html
   workflow_dispatch:
 
 permissions:
@@ -33,7 +35,7 @@ jobs:
           persist-credentials: false
       - name: Configure Pages
         uses: actions/configure-pages@v5
-      - name: Collect the index and two reports
+      - name: Collect the index and reports
         shell: bash
         run: |
           reports=07-predictive-systems-evaluation/artifacts
@@ -41,6 +43,8 @@ jobs:
           cp .github/pages/index.html _site/
           cp "$reports/evidently_gpt_vs_logistic_labels.html" _site/
           cp "$reports/evidently_jev_vs_logistic_probabilities.html" _site/
+          cp "$reports/evidently_balanced_vs_logistic_multiclass.html" _site/
+          cp "$reports/evidently_jev_vs_logistic_multiclass.html" _site/
       - name: Upload Pages files
         uses: actions/upload-pages-artifact@v4
         with:
