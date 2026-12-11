@@ -28,18 +28,14 @@
     header p { max-width: 43rem; margin: 0.9rem 0; }
     a { color: #12604a; text-underline-offset: 0.15em; }
     a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
-    .overview {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 2rem;
+    nav {
       border-top: 1px solid #c9d5dd;
       padding-top: 1.5rem;
     }
     ol, ul { margin: 0; padding-left: 1.4rem; }
     li + li { margin-top: 0.45rem; }
-    @media (max-width: 42rem) {
-      .overview { grid-template-columns: 1fr; }
-    }
+    .examples { margin-top: 0.5rem; }
+    .examples ul { margin-top: 0.25rem; }
   </style>
 </head>
 <body>
@@ -49,33 +45,50 @@
       <p>Runnable notebooks and examples for evaluating LLM applications and predictive systems, from designing test datasets to analyzing agent traces.</p>
       <a href="https://github.com/emeli-dral/llm_evals">View the repository on GitHub</a>
     </header>
-    <div class="overview">
-      <nav aria-labelledby="chapters">
-        <h2 id="chapters">Contents</h2>
-        <ol>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/01-introduction">Introduction</a></li>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/02-automated-llm-evaluation">Automated LLM evaluation</a></li>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/03-llm-as-a-judge">LLM as a judge</a></li>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/04-test-dataset-design">Test dataset design</a></li>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/05-reproducible-experiments">Reproducible experiments</a></li>
-          <li>
-            <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-observability-and-monitoring">Observability and monitoring</a>
-            and <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-trace-failure-analysis">trace failure analysis</a>
-          </li>
-          <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/07-predictive-systems-evaluation">Evaluating predictive systems</a></li>
-        </ol>
-      </nav>
-      <section aria-labelledby="reports">
-        <h2 id="reports">Interactive reports</h2>
-        <p>Compare hard labels, review probabilities, and multiclass review routes for completed agent runs.</p>
-        <ul>
-          <li><a href="evidently_gpt_vs_logistic_labels.html">Binary classification: GPT vs. logistic regression</a></li>
-          <li><a href="evidently_jev_vs_logistic_probabilities.html">Probabilistic classification: Jev vs. logistic regression</a></li>
-          <li><a href="evidently_balanced_vs_logistic_multiclass.html">Multiclass routing: balanced vs. plain logistic regression</a></li>
-          <li><a href="evidently_jev_vs_logistic_multiclass.html">Multiclass routing: Jev vs. logistic regression</a></li>
-        </ul>
-      </section>
-    </div>
+    <nav aria-labelledby="chapters">
+      <h2 id="chapters">Contents</h2>
+      <ol>
+        <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/01-introduction">Introduction</a></li>
+        <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/02-automated-llm-evaluation">Automated LLM evaluation</a></li>
+        <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/03-llm-as-a-judge">LLM as a judge</a></li>
+        <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/04-test-dataset-design">Test dataset design</a></li>
+        <li><a href="https://github.com/emeli-dral/llm_evals/tree/main/05-reproducible-experiments">Reproducible experiments</a></li>
+        <li>
+          <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-observability-and-monitoring">Observability and monitoring</a>
+          and <a href="https://github.com/emeli-dral/llm_evals/tree/main/06-trace-failure-analysis">trace failure analysis</a>
+        </li>
+        <li>
+          <a href="https://github.com/emeli-dral/llm_evals/tree/main/07-predictive-systems-evaluation">Evaluating predictive systems</a>
+          <ul class="examples">
+            <li>
+              <a href="https://github.com/emeli-dral/llm_evals/blob/main/07-predictive-systems-evaluation/binary_classification_labels.ipynb">Binary classification</a>
+              <ul>
+                <li><a href="evidently_gpt_vs_logistic_labels.html">Report: GPT vs. logistic regression</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="https://github.com/emeli-dral/llm_evals/blob/main/07-predictive-systems-evaluation/binary_classification_probabilities.ipynb">Probabilistic classification</a>
+              <ul>
+                <li><a href="evidently_jev_vs_logistic_probabilities.html">Report: Jev vs. logistic regression</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="https://github.com/emeli-dral/llm_evals/blob/main/07-predictive-systems-evaluation/multiclass_classification_routing.ipynb">Multiclass routing</a>
+              <ul>
+                <li><a href="evidently_balanced_vs_logistic_multiclass.html">Report: balanced vs. plain logistic regression</a></li>
+                <li><a href="evidently_jev_vs_logistic_multiclass.html">Report: Jev vs. logistic regression</a></li>
+              </ul>
+            </li>
+            <li>
+              <a href="https://github.com/emeli-dral/llm_evals/blob/main/07-predictive-systems-evaluation/regression_token_budget.ipynb">Regression: forecasting agent token usage</a>
+              <ul>
+                <li><a href="evidently_quantile_vs_ridge_token_usage.html">Report: P90 quantile regression vs. Ridge</a></li>
+              </ul>
+            </li>
+          </ul>
+        </li>
+      </ol>
+    </nav>
   </main>
 </body>
 </html>
