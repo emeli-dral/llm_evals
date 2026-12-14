@@ -11,6 +11,7 @@ on:
       - 07-predictive-systems-evaluation/artifacts/evidently_balanced_vs_logistic_multiclass.html
       - 07-predictive-systems-evaluation/artifacts/evidently_jev_vs_logistic_multiclass.html
       - 07-predictive-systems-evaluation/artifacts/evidently_quantile_vs_ridge_token_usage.html
+      - 07-predictive-systems-evaluation/artifacts/evidently_minilm_vs_bm25_tool_ranking.html
   workflow_dispatch:
 
 permissions:
@@ -47,6 +48,7 @@ jobs:
           cp "$reports/evidently_balanced_vs_logistic_multiclass.html" _site/
           cp "$reports/evidently_jev_vs_logistic_multiclass.html" _site/
           cp "$reports/evidently_quantile_vs_ridge_token_usage.html" _site/
+          cp "$reports/evidently_minilm_vs_bm25_tool_ranking.html" _site/
       - name: Upload Pages files
         uses: actions/upload-pages-artifact@v4
         with:
