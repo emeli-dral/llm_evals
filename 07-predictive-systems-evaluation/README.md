@@ -23,3 +23,5 @@ jupyter notebook
 Open a notebook and run all cells. No API keys are needed. The classification examples read the supplied CSVs and download missing τ-bench data into `data/tau_bench/`. The regression example fits both models locally and downloads the pinned τ²-bench runs into `data/tau2_bench/` if missing. On its first run, the ranking example downloads the pinned ToolRet data into `data/toolret/` and fetches MiniLM, then ranks tools locally on CPU. All notebooks write their Evidently reports to `artifacts/`.
 
 To regenerate predictions instead, set `OPENAI_API_KEY` or `TYPESAFE_API_KEY` in your environment. Enable `RUN_GPT_LIVE` for binary labels, `RUN_JEV_LIVE` for probabilities, or set `JEV_SOURCE = "live"` for multiclass routing. This makes paid API calls and replaces that notebook's CSV.
+
+If ToolRet cannot be downloaded, the ranking notebook falls back to a [snapshot of ranks and relevance labels](data/toolret/ranking_snapshot.jsonl). Set `USE_SAVED_RANKINGS = True` to skip both data and model downloads. The snapshot reproduces the ranking metrics and report, not the latency measurements.
